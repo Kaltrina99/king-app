@@ -31,9 +31,9 @@
           :class="{ silver: coin.value === 1, golden: coin.value === 2 }"
           class="page-coin"
           :disabled="selectedKing === null"
-          :aria-label="'Donate ' + coin.value + ' coin to ' + king.name"
+          :aria-label="'Donate ' + coin.value + ' ' + (coin.value === 1 ? 'coin' : 'coins') + ' to ' + king.name"
         >
-          {{ coin.value }} coin
+          {{ coin.value }} {{ coin.value === 1 ? 'coin' : 'coins' }}
         </button>
       </div>
       <div class="page-coins-container" role="group" :aria-label="'Donated coins for ' + king.name">
@@ -44,9 +44,9 @@
           @click="revokeDonation(king, coin)"
           :class="{ silver_rev: coin.coin.value === 1, golden_rev: coin.coin.value === 2 }"
           class="page-donated-coin"
-          :aria-label="'Remove ' + coin.coin.value + ' coin from ' + king.name"
+          :aria-label="'Remove ' + coin.coin.value + ' ' + (coin.coin.value === 1 ? 'coin' : 'coins') + ' from ' + king.name"
         >
-          {{ coin.coin.value }} coin
+          {{ coin.coin.value }} {{ coin.coin.value === 1 ? 'coin' : 'coins' }}
         </button>
       </div>
     </div>
